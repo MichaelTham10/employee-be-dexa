@@ -8,6 +8,7 @@ import { Employee } from 'src/entities/Employee';
 import { EmployeePhoto } from 'src/entities/EmployeePhoto';
 import { EmployeePosition } from 'src/entities/EmployeePosition';
 import { EmployeeService } from 'src/services/employee.service';
+import { EmployeeWebsocketService } from 'src/services/employeewebsocket.service';
 
 @Module({
     imports: [
@@ -27,6 +28,6 @@ import { EmployeeService } from 'src/services/employee.service';
         ]),
     ],
     controllers: [EmployeeController, EmployeeQueueController],
-    providers: [EmployeeService],
+    providers: [EmployeeService, EmployeeWebsocketService],
 })
 export class EmployeeModule { }

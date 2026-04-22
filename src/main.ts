@@ -20,6 +20,15 @@ async function bootstrap() {
     },
   });
 
+  app.connectMicroservice<MicroserviceOptions>({
+    transport: Transport.RMQ,
+    options: {
+      urls: ['amqp://localhost:5672'],
+      queue: 'notif_upd_queue',
+      queueOptions: { durable: true },
+    },
+  });
+
   app.enableCors({
     origin: 'http://localhost:3002',
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
